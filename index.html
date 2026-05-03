@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Ching App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="grain"></div>
+
+  <div class="app" role="application" aria-label="App de I Ching">
+    <header class="hero">
+      <p class="eyebrow">Oraculo tradicional</p>
+      <h1>I Ching</h1>
+      <p>Haz tu tirada de monedas y descubre una lectura clara para tu momento actual.</p>
+    </header>
+
+    <main>
+      <section class="panel panel-action">
+        <label class="field-label" for="questionInput">Intencion o pregunta</label>
+        <textarea id="questionInput" rows="3" placeholder="Ejemplo: Que energia debo priorizar esta semana?"></textarea>
+        <button id="throwBtn">Lanzar monedas</button>
+        <p id="status" class="status">Cargando interpretaciones...</p>
+        <div class="action-row">
+          <button id="shareBtn" class="btn-secondary" disabled>Compartir lectura</button>
+        </div>
+        <div class="share-config">
+          <label for="shareTemplate">Formato</label>
+          <select id="shareTemplate">
+            <option value="post">Post vertical 4:5</option>
+            <option value="square">Cuadrado 1:1</option>
+            <option value="story">Story 9:16</option>
+          </select>
+          <label class="switch-line">
+            <input id="shareLongText" type="checkbox" checked>
+            <span>Incluir descripcion larga</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel panel-result">
+        <div id="resultado">
+          <p class="placeholder">Tu lectura aparecera aqui cuando hagas una tirada.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-history">
+        <div class="history-head">
+          <h2>Historial reciente</h2>
+          <div class="history-actions">
+            <button id="compareBtn" class="btn-ghost">Comparar</button>
+            <button id="clearHistoryBtn" class="btn-ghost">Limpiar</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="placeholder">Aun no hay tiradas guardadas.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-insights">
+        <h2>Insights personales</h2>
+        <div id="insights" class="insights-grid">
+          <p class="placeholder">Aun no hay datos suficientes.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="hexagrams-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
